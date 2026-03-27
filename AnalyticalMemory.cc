@@ -59,6 +59,8 @@ AnalyticalMemory::AnalyticalMemory(
       mem_loc_type = MemoryLocationType::CXL_MEMORY;
     } else if (mem_loc_type_str.compare("STORAGE_MEMORY") == 0) {
       mem_loc_type = MemoryLocationType::STORAGE_MEMORY;
+    } else if (mem_loc_type_str.compare("HBF_MEMORY") == 0) {
+      mem_loc_type = MemoryLocationType::HBF_MEMORY;
     } else {
       cerr << "Unsupported memory location type: " << mem_loc_type_str << endl;
       exit(1);
@@ -273,3 +275,4 @@ uint64_t AnalyticalMemory::get_mem_runtime(uint64_t tensor_size) {
       + static_cast<uint64_t>((static_cast<double>(tensor_size) / mem_bw));
   return runtime;
 }
+
